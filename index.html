@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Princess Charm School | Royal Clubs</title>
+
+    <!-- PyScript -->
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: radial-gradient(circle at top, #ffe3f2, #f6c1e8);
+            font-family: 'Poppins', sans-serif;
+            padding: 40px;
+            color: #6a1b4d;
+        }
+
+        .academy-card {
+            max-width: 850px;
+            margin: auto;
+            background: #fffafc;
+            border-radius: 30px;
+            padding: 35px;
+            border: 4px solid #f3b6d4;
+            box-shadow: 0 20px 40px rgba(255,182,193,0.45);
+        }
+
+        .ribbon {
+            background: linear-gradient(to right, #ff69b4, #f06292);
+            color: white;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            padding: 18px;
+            border-radius: 22px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 25px;
+            border: 2px solid #f48fb1;
+            margin-top: 12px;
+            font-size: 1rem;
+        }
+
+        button {
+            background: linear-gradient(to right, #ff69b4, #f06292);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Notice Board */
+        .notice-board {
+            margin-top: 30px;
+            padding: 25px;
+            background: #fff5fb;
+            border-radius: 25px;
+            border: 3px dashed #f48fb1;
+        }
+
+        .notice-board h2 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 15px;
+        }
+
+        .notice {
+            background: #ffe4ec;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .notice::before {
+            content: "📌";
+            position: absolute;
+            top: -10px;
+            left: 12px;
+        }
+
+        /* Club Info Scroll */
+        #club-info {
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(#fffdf7, #fdeef4);
+            border-radius: 25px;
+            border: 3px solid #f3b6d4;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .crest {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+
+        .club-title {
+            text-align: center;
+            font-size: 1.9rem;
+            color: #c2185b;
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .badge-academic {
+            background: #d1c4e9;
+            color: #4a148c;
+        }
+
+        .badge-arts {
+            background: #f8bbd0;
+            color: #880e4f;
+        }
+
+        ul {
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="academy-card">
+    <div class="ribbon">👑 Princess Charm School Clubs 👑</div>
+
+    <label for="club-select">Choose a Royal Club:</label>
+    <select id="club-select">
+        <option value="">— Select a club —</option>
+        <option value="chess">♟️ Chess Club</option>
+        <option value="drama">🎭 Drama Club</option>
+        <option value="robotics">🤖 Robotics Club</option>
+        <option value="debate">🗣️ Debate Club</option>
+        <option value="art">🎨 Art Club</option>
+    </select>
+
+    <button py-click="show_club_info">✨ View Club Details ✨</button>
+
+    <!-- Notice Board -->
+    <div class="notice-board">
+        <h2>📜 Royal Academy Announcements 📜</h2>
+        <div class="notice">🤖 Robotics Club won the Robotics Tournament!</div>
+        <div class="notice">🎭 Drama Club received Best Performance Award!</div>
+        <div class="notice">♟️ Chess Club placed 1st in the Regional Meet!</div>
+    </div>
+
+    <div id="club-info"></div>
+</div>
+
+<script type="py" src="main.py"></script>
+</body>
+</html>
